@@ -1,5 +1,3 @@
-# Tutorial configuração codeblocks
-
 ## Passo 1: Baixando o projeto codeblocks
 
 Faça o download o projeto codeblocks. Ele contém o diretório codeblocks-project, que contém três diretórios.
