@@ -103,6 +103,8 @@ O resultado da compilação e execução do código acima é mostrado na imagem 
 
 A linha `RenderWindow window()` cria uma janela com tamanho 640x480, e a linha `background()` define sua cor de fundo. As funções fill() e stroke(), definem as cores de preenchimento e de contorno, respectivamente. Uma vez utilizadas essas funções, seus efeitos valerão para todas as formas declaradas abaixo. noFill() e noStroke() retiram o preenchimento e o contorno, respectivamente, e strokeWeight() define uma espessura para o contorno da forma. Essas funções são implementadas no arquivo [draw.cpp](https://github.com/igorosberg/sfml-game/blob/master/codeblocks-project/smfl-game/draw.cpp) usando os recursos da biblioteca SFML e visam facilitar a implementação do jogo.
 
+## Reconhecendo eventos do mouse
+
 Agora vejamos algo mais interessante...
 
 O laço `while(window.isOpen()){}` ficará se repetindo no decorrer da execução do programa. Nele poderemos fazer algo mudar seu valor ao longo do tempo. Um exemplo é a posição da ellipse, que pode ser alterada de acordo com a posição do mouse! Escreva o código abaixo no arquivo main.cpp para implementar esse comportamento.
@@ -152,6 +154,8 @@ int main() {
 O teste `if (Mouse::isButtonPressed(Mouse::Button::Left))` verifica se o usuário está pressionando o botão esquerdo do mouse. Caso esteja, é desenhado um círculo sem preenchimento e com borda preta, na posição corrente do mouse. Veja imagem abaixo.
 
 ![](https://github.com/igorosberg/sfml-game/blob/master/tutorial/imagem04.png)
+
+## Gerando números aleatórios
 
 A função random(min, max) também pode ser muito útil para diversas aplicações. O código abaixo desenha linhas com posições de início e fim aleatórias, enquanto o jogador mantém o botão esquerdo do mouse pressionado.
 
@@ -203,6 +207,8 @@ int main() {
 O resultado do código acima é mostrado na imagem abaixo.
 
 ![](https://github.com/igorosberg/sfml-game/blob/master/tutorial/imagem05.png)
+
+## Reconhecendo um evento de clique por vez
 
 O código anterior desenha várias linhas loucamente enquanto o usuário mantém o botão esquerdo do mouse pressionado. Mas e se quisermos desenhar uma única linha a cada clique do mouse? Experimente executar o código abaixo e veja o que acontece ao clicar com o botão esquerdo do mouse.
 
