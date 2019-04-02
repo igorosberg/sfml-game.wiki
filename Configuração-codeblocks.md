@@ -35,6 +35,3 @@ Clique no menu Run >> Build and Run. Ou você pode pressionar f9 como atalho. Se
 
 ![Janela resultante da compilação e execução](https://github.com/igorosberg/sfml-game/blob/master/tutorial/imagem01.png)
 
-# Tutorial SFML
-
-a
