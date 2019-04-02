@@ -139,7 +139,7 @@ int main() {
                 window.close();
         }
 
-        if(event.type == Event::MouseMoved) {
+        if (Mouse::isButtonPressed(Mouse::Button::Left)) {
             ellipse(window, event.mouseMove.x, event.mouseMove.y, 100, 100);
         }
 
@@ -149,7 +149,7 @@ int main() {
     return 0;
 }
 ```
-O teste `if(event.type == Event::MouseMoved)` verifica se um dos eventos gerados é o evento de pressionamento do mouse. Caso seja, é desenhado um círculo sem preenchimento, com borda preta sobre o fundo branco, conforme imagem abaixo.
+O teste `if (Mouse::isButtonPressed(Mouse::Button::Left))` verifica se o usuário está pressionando o botão esquerdo do mouse. Caso esteja, é desenhado um círculo sem preenchimento e com borda preta, na posição corrente do mouse. Veja imagem abaixo.
 
 ![](https://github.com/igorosberg/sfml-game/blob/master/tutorial/imagem04.png)
 
