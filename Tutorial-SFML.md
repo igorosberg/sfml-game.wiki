@@ -140,7 +140,7 @@ int main() {
         }
 
         if (Mouse::isButtonPressed(Mouse::Button::Left)) {
-            ellipse(window, event.mouseMove.x, event.mouseMove.y, 100, 100);
+            ellipse(window, Mouse::getPosition(window).x, Mouse::getPosition(window).y, 100, 100);
         }
 
         display(window);
