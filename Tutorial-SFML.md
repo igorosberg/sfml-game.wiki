@@ -143,9 +143,8 @@ int main() {
 
         if (Mouse::isButtonPressed(Mouse::Button::Left)) {
             ellipse(window, Mouse::getPosition(window).x, Mouse::getPosition(window).y, 100, 100);
+            display(window);
         }
-
-        display(window);
     }
 
     return 0;
@@ -195,9 +194,8 @@ int main() {
 
         if (Mouse::isButtonPressed(Mouse::Button::Left)) {
             line(window,random(0,640),random(0,480),random(0,640),random(0,480));
+            display(window);
         }
-
-        display(window);
     }
 
     return 0;
@@ -251,13 +249,12 @@ int main() {
         if (Mouse::isButtonPressed(Mouse::Button::Left)) {
             if(drawline) {
                 line(window,random(0,640),random(0,480),random(0,640),random(0,480));
+                display(window);
                 drawline = false;
             }
         } else {
             drawline = true;
         }
-
-        display(window);
     }
 
     return 0;
