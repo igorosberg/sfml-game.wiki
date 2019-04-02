@@ -204,6 +204,58 @@ O resultado do código acima é mostrado na imagem abaixo.
 
 ![](https://github.com/igorosberg/sfml-game/blob/master/tutorial/imagem05.png)
 
+O código anterior desenha linhas várias loucamente enquanto o usuário mantém o botão esquerdo do mouse pressionado. Mas e se quisermos desenhar uma única linha a cada clique do mouse? Experimente executar o código abaixo e veja o que acontece ao clicar com o botão esquerdo do mouse.
 
+```cpp
+#include <SFML/Graphics.hpp>
+#include <SFML/Audio.hpp>
+#include "draw.h"
+#include "util.h"
+
+using namespace draw;
+using namespace sf;
+using namespace util;
+
+int main() {
+
+    //cria a janela
+    ContextSettings settings;
+    settings.antialiasingLevel = 8;
+    RenderWindow window(VideoMode(640, 480), "Meu jogo!", Style::Default, settings);
+
+    //define a cor de fundo
+    background(255,255,255);
+
+    clear(window);
+    noFill();
+    stroke(0,0,0);
+
+    bool drawline = true;
+
+    //início do laço principal do jogo
+    while (window.isOpen())
+    {
+        Event event;
+        while (window.pollEvent(event))
+        {
+            if (event.type == Event::Closed)
+                window.close();
+        }
+
+        if (Mouse::isButtonPressed(Mouse::Button::Left)) {
+            if(drawline) {
+                line(window,random(0,640),random(0,480),random(0,640),random(0,480));
+                drawline = false;
+            }
+        } else {
+            drawline = true;
+        }
+
+        display(window);
+    }
+
+    return 0;
+}
+```
 
 
