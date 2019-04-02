@@ -2,6 +2,8 @@
 
 O projeto codeblocks possui o arquivo draw.cpp que implementa várias funções para desenho de formas, tais como ellipse(), rect(), line(), point(), quad(), triangle(). Essas funções são implementadas usando os recursos da biblioteca SFML e visam facilitar a implementação do jogo.
 
+Digite o código abaixo no seu arquivo main.cpp
+
 ```cpp
 #include <SFML/Graphics.hpp>
 #include <SFML/Audio.hpp>
@@ -42,9 +44,11 @@ int main() {
 }
 ```
 
-No caso do código acima, é desenhado um círculo de tamanho 100x100 e centro no pixel (400,300). Para isso, usamos a função ellipse([coordenada_centro x],[coordenada_centro y], [largura], [altura]). 
+No caso do código acima, é desenhado um círculo de tamanho 100x100 e centro da tela (320,240). Para isso, usamos a função ellipse([coordenada_centro x],[coordenada_centro y], [largura], [altura]). O resultado da execução desse código aparece na imagem abaixo.
 
-Podemos também brincar com a aparência dessas formas. No seu main.cpp, digite o seguinte:
+![](https://github.com/igorosberg/sfml-game/blob/master/tutorial/imagem03.png) 
+
+Podemos também brincar com a aparência dessas formas. No seu main.cpp, digite o código seguinte:
 
 ```cpp
 int main() {
@@ -86,7 +90,7 @@ int main() {
 }
 ```
 
-Resultado da compilação e execução
+O resultado da compilação e execução do código acima é mostrado na imagem abaixo
 
 ![](https://github.com/igorosberg/sfml-game/blob/master/tutorial/imagem02.png)
 
