@@ -22,5 +22,17 @@ Faça o download o projeto codeblocks. Ele contém o diretório codeblocks-proje
 1. Clique no menu Settings >> Compiler
 2. Selecione a aba Toolchain executables
 3. Na seção "Compiler's installation directory", clique no botão com "..." (três pontos)
-4. Selecione o diretório 
+4. Selecione o diretório codeblocks-project/MinGW
+5. Na aba "Program Files", certifique-se que os campos abaixo possuam os seguintes valores
+   - **C compiler**: gcc.exe
+   - **C++ compiler**: g++.exe
+   - **Linker for dynamic libs**: g++.exe
+   - **Linker for static libs**: ar.exe
+
+## Passo 4: Compilando o projeto
+
+Clique no menu Run >> Build and Run. Ou você pode pressionar f9 como atalho. Se você seguiu todos os passos anteriores  corretamente, você deverá ver a imagem abaixo.
+
+
+
 
