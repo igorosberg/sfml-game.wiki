@@ -35,7 +35,7 @@ int main() {
         clear(window);
 
         //Desenha uma ellipse
-        ellipse(window, 400, 300, 100, 100);
+        ellipse(window, 320, 240, 100, 100);
 
         display(window);
     }
