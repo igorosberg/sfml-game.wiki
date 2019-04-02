@@ -1,6 +1,6 @@
 ## Passo 1: Baixando o projeto codeblocks
 
-Faça o download o projeto codeblocks. Ele contém o diretório codeblocks-project, que contém três diretórios.
+Faça o [download](https://github.com/igorosberg/sfml-game/archive/master.zip) do projeto codeblocks. Ele contém o diretório codeblocks-project, que contém três diretórios.
 
 * sfml-game
   * codeblocks-project
