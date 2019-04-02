@@ -1,4 +1,4 @@
-# Tutorial - Começando
+# Tutorial configuração codeblocks
 
 ## Passo 1: Baixando o projeto codeblocks
 
@@ -33,6 +33,8 @@ Faça o download o projeto codeblocks. Ele contém o diretório codeblocks-proje
 
 Clique no menu Run >> Build and Run. Ou você pode pressionar f9 como atalho. Se você seguiu todos os passos anteriores  corretamente, você deverá ver a imagem abaixo.
 
+![Janela resultante da compilação e execução](https://github.com/igorosberg/sfml-game/blob/master/tutorial/imagem01.png)
 
+# Tutorial SFML
 
-
+a
