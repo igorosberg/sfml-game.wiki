@@ -69,7 +69,6 @@ int main() {
 
         clear(window);
 
-        //Desenha uma ellipse
         noFill();
         stroke(0, 0, 255);
         ellipse(window, 200, 100, 120, 60);
