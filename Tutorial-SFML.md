@@ -204,7 +204,7 @@ O resultado do código acima é mostrado na imagem abaixo.
 
 ![](https://github.com/igorosberg/sfml-game/blob/master/tutorial/imagem05.png)
 
-O código anterior desenha linhas várias loucamente enquanto o usuário mantém o botão esquerdo do mouse pressionado. Mas e se quisermos desenhar uma única linha a cada clique do mouse? Experimente executar o código abaixo e veja o que acontece ao clicar com o botão esquerdo do mouse.
+O código anterior desenha várias linhas loucamente enquanto o usuário mantém o botão esquerdo do mouse pressionado. Mas e se quisermos desenhar uma única linha a cada clique do mouse? Experimente executar o código abaixo e veja o que acontece ao clicar com o botão esquerdo do mouse.
 
 ```cpp
 #include <SFML/Graphics.hpp>
