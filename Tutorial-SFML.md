@@ -86,3 +86,7 @@ int main() {
 }
 ```
 
+Resultado da compilação e execução
+
+![](https://github.com/igorosberg/sfml-game/blob/master/tutorial/imagem02.png)
+
