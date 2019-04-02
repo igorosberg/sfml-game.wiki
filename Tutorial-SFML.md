@@ -2,7 +2,7 @@
 
 O projeto codeblocks possui o arquivo draw.cpp que implementa várias funções para desenho de formas, tais como ellipse(), rect(), line(), point(), quad(), triangle(). Essas funções são implementadas usando os recursos da biblioteca SFML e visam facilitar a implementação do jogo.
 
-```cpp {.line-numbers}
+```cpp
 #include <SFML/Graphics.hpp>
 #include <SFML/Audio.hpp>
 #include "draw.h"
