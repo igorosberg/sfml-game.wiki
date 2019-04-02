@@ -116,7 +116,11 @@ int main() {
     RenderWindow window(sf::VideoMode(640, 480), "Meu jogo!", Style::Default, settings);
 
     //define a cor de fundo
-    background(0,0,0);
+    background(255,255,255);
+
+    clear(window);
+    noFill();
+    stroke(0,0,0);
 
     //início do laço principal do jogo
     while (window.isOpen())
@@ -129,7 +133,6 @@ int main() {
         }
 
         if(event.type == Event::MouseMoved) {
-            noFill();
             ellipse(window, event.mouseMove.x, event.mouseMove.y, 100, 100);
         }
 
