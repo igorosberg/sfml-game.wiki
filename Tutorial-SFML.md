@@ -98,7 +98,47 @@ A linha `RenderWindow window()` cria uma janela com tamanho 640x480, e a linha `
 
 Agora vejamos algo mais interessante...
 
-O laço `while(window.isOpen()){}` ficará se repetindo no decorrer da execução do programa. Nele poderemos fazer algo mudar seu valor ao longo do tempo. Um exemplo é a posição da ellipse, que pode ser alterada de acordo com a posição do mouse! Escreva o código abaixo no arquivo main.cpp implementar esse comportamento.
+O laço `while(window.isOpen()){}` ficará se repetindo no decorrer da execução do programa. Nele poderemos fazer algo mudar seu valor ao longo do tempo. Um exemplo é a posição da ellipse, que pode ser alterada de acordo com a posição do mouse! Escreva o código abaixo no arquivo main.cpp para implementar esse comportamento.
+
+```cpp
+#include <SFML/Graphics.hpp>
+#include <SFML/Audio.hpp>
+#include "draw.h"
+
+using namespace draw;
+using namespace sf;
+
+int main() {
+
+    //cria a janela
+    ContextSettings settings;
+    settings.antialiasingLevel = 8;
+    RenderWindow window(sf::VideoMode(640, 480), "Meu jogo!", Style::Default, settings);
+
+    //define a cor de fundo
+    background(0,0,0);
+
+    //início do laço principal do jogo
+    while (window.isOpen())
+    {
+        Event event;
+        while (window.pollEvent(event))
+        {
+            if (event.type == Event::Closed)
+                window.close();
+        }
+
+        if(event.type == Event::MouseMoved) {
+            noFill();
+            ellipse(window, event.mouseMove.x, event.mouseMove.y, 100, 100);
+        }
+
+        display(window);
+    }
+
+    return 0;
+}
+```
 
 
 
