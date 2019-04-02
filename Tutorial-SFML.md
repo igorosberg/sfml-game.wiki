@@ -17,7 +17,7 @@ int main() {
     //cria a janela
     ContextSettings settings;
     settings.antialiasingLevel = 8;
-    RenderWindow window(sf::VideoMode(800, 600), "Meu jogo!", Style::Default, settings);
+    RenderWindow window(sf::VideoMode(640, 480), "Meu jogo!", Style::Default, settings);
 
     //define a cor de fundo como preto
     background(0,0,0);
@@ -56,7 +56,7 @@ int main() {
     //cria a janela
     ContextSettings settings;
     settings.antialiasingLevel = 8;
-    RenderWindow window(sf::VideoMode(800, 600), "Meu jogo!", Style::Default, settings);
+    RenderWindow window(sf::VideoMode(640, 480), "Meu jogo!", Style::Default, settings);
 
     //define a cor de fundo
     background(0,0,0);
