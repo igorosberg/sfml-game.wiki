@@ -96,5 +96,11 @@ O resultado da compilação e execução do código acima é mostrado na imagem 
 
 A linha `RenderWindow window()` cria uma janela com tamanho 640x480, e a linha `background()` define sua cor de fundo. As funções fill() e stroke(), definem as cores de preenchimento e de contorno, respectivamente. Uma vez utilizadas essas funções, seus efeitos valerão para todas as formas declaradas abaixo. noFill() e noStroke() retiram o preenchimento e o contorno, respectivamente, e strokeWeight() define uma espessura para o contorno da forma. Essas funções são implementadas no arquivo [draw.cpp](https://github.com/igorosberg/sfml-game/blob/master/codeblocks-project/smfl-game/draw.cpp) usando os recursos da biblioteca SFML e visam facilitar a implementação do jogo.
 
+Agora vejamos algo mais interessante...
+
+O laço `while(window.isOpen()){}` ficará se repetindo no decorrer da execução do programa. Nele poderemos fazer algo mudar seu valor ao longo do tempo. Um exemplo é a posição da ellipse, que pode ser alterada de acordo com a posição do mouse! Escreva o código abaixo no arquivo main.cpp implementar esse comportamento.
+
+
+
 
 
