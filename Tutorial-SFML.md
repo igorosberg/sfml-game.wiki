@@ -139,10 +139,8 @@ int main() {
                 window.close();
         }
 
-        if (event.type == sf::Event::MouseButtonPressed) {
-            if (event.mouseButton.button == sf::Mouse::Left) {
-                ellipse(window, Mouse::getPosition(window).x, Mouse::getPosition(window).y, 100, 100);
-            }
+        if (Mouse::isButtonPressed(Mouse::Button::Left)) {
+            ellipse(window, Mouse::getPosition(window).x, Mouse::getPosition(window).y, 100, 100);
         }
 
         display(window);
