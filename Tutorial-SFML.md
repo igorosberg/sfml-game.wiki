@@ -94,3 +94,5 @@ O resultado da compilação e execução do código acima é mostrado na imagem 
 
 ![](https://github.com/igorosberg/sfml-game/blob/master/tutorial/imagem02.png)
 
+A linha `RenderWindow window()` cria uma janela com tamanho 640x480, e a linha `background()` define sua cor de fundo. As funções fill() e stroke(), definem as cores de preenchimento e de contorno, respectivamente. Uma vez utilizadas essas funções, seus efeitos valerão para todas as formas declaradas abaixo. noFill() e noStroke() retiram o preenchimento e o contorno, respectivamente, e strokeWeight() define uma espessura para o contorno da forma.
+
