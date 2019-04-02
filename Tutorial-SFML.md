@@ -51,6 +51,13 @@ No caso do código acima, é desenhado um círculo de tamanho 100x100 e centro d
 Podemos também brincar com a aparência dessas formas. No seu main.cpp, digite o código seguinte:
 
 ```cpp
+#include <SFML/Graphics.hpp>
+#include <SFML/Audio.hpp>
+#include "draw.h"
+
+using namespace draw;
+using namespace sf;
+
 int main() {
 
     //cria a janela
