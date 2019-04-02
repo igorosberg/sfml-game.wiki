@@ -139,8 +139,10 @@ int main() {
                 window.close();
         }
 
-        if (Mouse::isButtonPressed(Mouse::Button::Left)) {
-            ellipse(window, Mouse::getPosition(window).x, Mouse::getPosition(window).y, 100, 100);
+        if (event.type == sf::Event::MouseButtonPressed) {
+            if (event.mouseButton.button == sf::Mouse::Left) {
+                ellipse(window, Mouse::getPosition(window).x, Mouse::getPosition(window).y, 100, 100);
+            }
         }
 
         display(window);
@@ -152,6 +154,8 @@ int main() {
 O teste `if (Mouse::isButtonPressed(Mouse::Button::Left))` verifica se o usuário está pressionando o botão esquerdo do mouse. Caso esteja, é desenhado um círculo sem preenchimento e com borda preta, na posição corrente do mouse. Veja imagem abaixo.
 
 ![](https://github.com/igorosberg/sfml-game/blob/master/tutorial/imagem04.png)
+
+A função random(min, max) também pode ser muito útil para diversas aplicações.
 
 
 
