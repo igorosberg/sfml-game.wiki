@@ -149,7 +149,9 @@ int main() {
     return 0;
 }
 ```
+O teste `if(event.type == Event::MouseMoved)` verifica se um dos eventos gerados é o evento de pressionamento do mouse. Caso seja, é desenhado um círculo sem preenchimento, com borda preta sobre o fundo branco, conforme imagem abaixo.
 
+![](https://github.com/igorosberg/sfml-game/blob/master/tutorial/imagem04.png)
 
 
 
