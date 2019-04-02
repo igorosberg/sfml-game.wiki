@@ -44,3 +44,46 @@ int main() {
 
 No caso do código acima, é desenhado um círculo de tamanho 100x100 e centro no pixel (400,300). Para isso, usamos a função ellipse([coordenada_centro x],[coordenada_centro y], [largura], [altura]). 
 
+Podemos também brincar com a aparência dessas formas. No seu main.cpp, digite o seguinte:
+
+```cpp
+int main() {
+
+    //cria a janela
+    ContextSettings settings;
+    settings.antialiasingLevel = 8;
+    RenderWindow window(sf::VideoMode(800, 600), "Meu jogo!", Style::Default, settings);
+
+    //define a cor de fundo
+    background(0,0,0);
+
+    //início do laço principal do jogo
+    while (window.isOpen())
+    {
+        Event event;
+        while (window.pollEvent(event))
+        {
+            if (event.type == Event::Closed)
+                window.close();
+        }
+
+        clear(window);
+
+        //Desenha uma ellipse
+        noFill();
+        stroke(0, 0, 255);
+        ellipse(window, 200, 100, 120, 60);
+        noStroke();
+        fill(255, 0, 0);
+        rect(window, 200, 200, 80, 80);
+        stroke(60, 150, 60);
+        strokeWeight(3);
+        line(window, 100, 300, 400, 400);
+
+        display(window);
+    }
+
+    return 0;
+}
+```
+
