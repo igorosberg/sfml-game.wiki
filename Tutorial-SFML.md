@@ -203,6 +203,35 @@ int main() {
 
 Podemos usar variáveis para desenhar formas geométricas em posições diferentes. Basta usar variáveis para controlar as posições desses figuras. Veja o código abaixo.
 
+#include "sfml.h"
+
+int main() {
+
+    SFML sfml(640,480,"Meu jogo!");
+    sfml.background(0,0,0);
+
+    float x = 200;
+
+    while (sfml.windowIsOpen()) {
+
+        sfml.clear();
+
+        //Desenha uma ellipse com coordenada x definida pela variável x
+        sfml.ellipse(x, 240, 100, 100);
+
+        x += 0.1;
+        if(x > 690) {
+            x = -50;
+        }
+
+        sfml.display();
+
+    }
+
+    return 0;
+}
+
+A execução do código acima faz com que um círculo seja desenhado em diferentes posições, dando a impressão de movimento. No laço principal do jogo, verificamos se a posição x do círculo está dentro da nossa janela. Se sim, a variável x é incrementada fazendo com que o círculo ande pela tela na horizontal. Se o círculo sai da janela, a posição x volta para zero (0) e o ciclo recomeça. A janela está sendo limpada (`sfml.clear()`) dentro do laço principal para evitar que o círculo deixe um rastro na tela; primeiro é pintado um fundo, depois o círculo é pintado em uma posição x, depois o fundo é pintado novamente e só então um novo círculo é pintado, em uma nova posição x. Experimente retirar a linha `sfml.clear()` e veja o que acontece.
 
 
 
