@@ -142,9 +142,9 @@ int main() {
 
         if(sfml.mouseLeftButtonIsPressed()) {
             sfml.line(random(0,640),random(0,480),random(0,640),random(0,480));
-            sfml.display();
         }
 
+        sfml.display();
     }
 
     return 0;
