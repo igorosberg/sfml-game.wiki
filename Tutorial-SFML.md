@@ -543,3 +543,39 @@ No código acima, o jogador movimenta o círculo usando as setas direcionais do 
 
 ![](https://github.com/igorosberg/sfml-game/blob/master/tutorial/imagem10.png)
 
+## Desenhando imagens
+
+A arte de um jogo é um fator diferencial para seu sucesso. Usando imagens podemos criar jogos mais bonitos e apelativos. Vamos aprender como desenhar imagens agora? Veja o código abaixo e note como é simples.
+
+```cpp
+#include "sfml.h"
+
+int main() {
+
+    SFML sfml(640,480,"Meu jogo!");
+    sfml.background(0,0,0);
+
+    Image image("zelda.png");
+
+    while (sfml.windowIsOpen()) {
+
+        sfml.clear();
+
+        sfml.image(image,320,240);
+
+        sfml.display();
+
+    }
+
+    return 0;
+}
+```
+
+Nesse código, a linha `Image image("zelda.png")` carrega uma imagem que está no mesmo diretório o projeto. No laço principal do jogo, desenhamos a imagem no centro da tela.
+
+## Criando animações com imagens
+
+Além de imagens estáticas como a do exemplo anterior, é comum em jogos o uso de animações. Uma animação consiste no desenho de várias imagens em sequência, dando a impressão de ação/movimento. Também podemos implementar animação imprimindo partes de uma imagem maior. O código abaixo usa essa técnica. Veja.
+
+
+
