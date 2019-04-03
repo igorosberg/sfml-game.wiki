@@ -579,5 +579,34 @@ Nesse código, a linha `Image image("zelda.png")` carrega uma imagem que está n
 
 Além de imagens estáticas como a do exemplo anterior, é comum em jogos o uso de animações. Uma animação consiste no desenho de várias imagens em sequência, dando a impressão de ação/movimento. Também podemos implementar animação imprimindo partes de uma imagem maior. O código abaixo usa essa técnica. Veja.
 
+```cpp
+#include "sfml.h"
 
+int main() {
+
+    SFML sfml(640,480,"Meu jogo!");
+    sfml.background(0,0,0);
+
+    Image image("background.png");
+
+    int x = 0;
+
+    while (sfml.windowIsOpen()) {
+
+        sfml.clear();
+
+        sfml.image(image,0,0,x,0,640,480);
+        x = (x+1)%1280;
+
+        sfml.display();
+
+    }
+
+    return 0;
+}
+```
+
+O programa acima carrega a imagem "background.png", cujas dimensões são 1920x480. Perceba que a altura é igual a altura da nossa tela e a largura é o triplo da largura da tela. Veja na imagem abaixo que o último terço da imagem backgroung.png é exatamente igual ao primeiro terço. Assim, o programa vai fazendo recortes de tamanho 640x480 variando o início do recorte de x=0 até x=1280. Quando x atinge 1281, estamos no caso em que o recorte será exatamente igual ao primeiro terço da imagem. Assim podemos fazer x=0 novamente e começar o processo novamente.
+
+![](https://github.com/igorosberg/sfml-game/blob/master/tutorial/imagem13.png)
 
