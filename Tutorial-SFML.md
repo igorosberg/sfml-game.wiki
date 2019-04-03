@@ -610,3 +610,7 @@ O programa acima carrega a imagem "background.png", cujas dimensões são 1920x4
 
 ![](https://github.com/igorosberg/sfml-game/blob/master/tutorial/imagem13.png)
 
+## Animações com sprites
+
+Outra técnica de animação utiliza sprites: uma imagem divida em partes iguais, onde cada parte é uma fotografia diferente do mesmo objeto.
+
