@@ -5,39 +5,26 @@ O projeto codeblocks possui o arquivo draw.cpp que implementa várias funções 
 Digite o código abaixo no seu arquivo main.cpp
 
 ```cpp
-#include <SFML/Graphics.hpp>
-#include <SFML/Audio.hpp>
-#include "draw.h"
-
-using namespace draw;
-using namespace sf;
+#include "sfml.h"
 
 int main() {
 
     //cria a janela
-    ContextSettings settings;
-    settings.antialiasingLevel = 8;
-    RenderWindow window(VideoMode(640, 480), "Meu jogo!", Style::Default, settings);
+    SFML sfml(640,480,"Meu jogo!");
 
     //define a cor de fundo como preto
-    background(0,0,0);
+    sfml.background(0,0,0);
 
     //início do laço principal do jogo
-    while (window.isOpen())
-    {
-        Event event;
-        while (window.pollEvent(event))
-        {
-            if (event.type == Event::Closed)
-                window.close();
-        }
+    while (sfml.windowIsOpen()) {
 
-        clear(window);
+        sfml.clear();
 
         //Desenha uma ellipse
-        ellipse(window, 320, 240, 100, 100);
+        sfml.ellipse(320, 240, 100, 100);
 
-        display(window);
+        sfml.display();
+
     }
 
     return 0;
