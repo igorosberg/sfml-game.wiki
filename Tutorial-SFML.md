@@ -528,4 +528,7 @@ int main() {
 }
 ```
 
-No código acima, o jogador movimenta o círculo usando as setas direcionais do teclado. Caso o círculo se aproxime do retângulo, de modo que a distância seja menor do que a soma do raio do círculo mais metade da largura do retângulo, o retângulo para de se mover e é mostrada a mensagem "Colidiu!", conforme mostra imagem abaixo.
+No código acima, o jogador movimenta o círculo usando as setas direcionais do teclado. Caso o círculo se aproxime do retângulo, de modo que a distância seja menor do que a soma do raio do círculo mais metade da largura do retângulo, o retângulo para de se mover e é mostrada a mensagem "Colidiu!" no top esquerdo da tela, conforme mostra imagem abaixo.
+
+![](https://github.com/igorosberg/sfml-game/blob/master/tutorial/imagem10.png)
+
