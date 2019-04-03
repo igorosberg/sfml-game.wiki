@@ -606,7 +606,7 @@ int main() {
 }
 ```
 
-O programa acima carrega a imagem "background.png", cujas dimensões são 1920x480. Perceba que a altura é igual a altura da nossa tela e a largura é o triplo da largura da tela. Veja na imagem abaixo que o último terço da imagem backgroung.png (destacado e azul) é exatamente igual ao primeiro terço (destacado em vermelho). Assim, na linha `sfml.image(image,0,0,x,0,640,480)` o programa vai fazendo recortes de tamanho 640x480 variando o início do recorte em x=0 até x=1280. Quando x atinge 1281, estamos no caso em que o recorte será exatamente igual ao primeiro terço da imagem. Assim podemos fazer x=0 novamente e começar o processo novamente.
+O programa acima carrega a imagem "background.png", cujas dimensões são 1920x480. Perceba que a altura é igual a altura da nossa tela e a largura é o triplo da largura da tela. Veja na imagem abaixo que o último terço da imagem backgroung.png (destacado e azul) é exatamente igual ao primeiro terço (destacado em vermelho). Assim, na linha `sfml.image(image,0,0,x,0,640,480)` o programa vai fazendo recortes de tamanho 640x480 variando o início do recorte em x=0 até x=1280. Quando x atinge 1281, estamos no caso em que o recorte será exatamente igual ao primeiro terço da imagem. Assim podemos fazer x=0 novamente e começar o processo novamente. Chamamos esse efeito de **scrolling**.
 
 ![](https://github.com/igorosberg/sfml-game/blob/master/tutorial/imagem13.png)
 
