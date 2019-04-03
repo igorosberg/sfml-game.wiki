@@ -33,3 +33,5 @@ Clique no menu Run >> Build and Run. Ou você pode pressionar f9 como atalho. Se
 
 ![](https://raw.githubusercontent.com/igorosberg/sfml-game/master/tutorial/imagem03.png)
 
+Se tudo ocorreu bem, inicie o [tutorial para desenvolvimento do seu jogo](https://github.com/igorosberg/sfml-game/wiki/Tutorial-SFML).
+
