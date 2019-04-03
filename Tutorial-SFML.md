@@ -410,9 +410,8 @@ int main() {
 
     return 0;
 }
+```
 
 O resultado do código acima é mostrado na figura abaixo.
 
 ![](https://github.com/igorosberg/sfml-game/blob/master/tutorial/imagem08.png)
-
-```
