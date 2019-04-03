@@ -467,3 +467,7 @@ int main() {
 Saída:
 
 ![](https://github.com/igorosberg/sfml-game/blob/master/tutorial/imagem09.png)
+
+## Detectando colisão entre figuras desenhadas
+
+A detecção de colisão está presente em boa parte dos jogos. Através dela objetos ou personagens podem interagir. Podemos usar a função dist(x1,y1,x2,y2) para detectar colisão entre objetos. Veja o exemplo abaixo.
