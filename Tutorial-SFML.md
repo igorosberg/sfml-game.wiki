@@ -84,41 +84,28 @@ Agora vejamos algo mais interessante...
 O laço `while(window.isOpen()){}` ficará se repetindo no decorrer da execução do programa. Nele poderemos fazer algo mudar seu valor ao longo do tempo. Um exemplo é a posição da ellipse, que pode ser alterada de acordo com a posição do mouse! Escreva o código abaixo no arquivo main.cpp para implementar esse comportamento.
 
 ```cpp
-#include <SFML/Graphics.hpp>
-#include <SFML/Audio.hpp>
-#include "draw.h"
-
-using namespace draw;
-using namespace sf;
+#include "sfml.h"
 
 int main() {
 
     //cria a janela
-    ContextSettings settings;
-    settings.antialiasingLevel = 8;
-    RenderWindow window(VideoMode(640, 480), "Meu jogo!", Style::Default, settings);
+    SFML sfml(640,480,"Meu jogo!");
 
-    //define a cor de fundo
-    background(255,255,255);
+    //define a cor de fundo como branco
+    sfml.background(255,255,255);
 
-    clear(window);
-    noFill();
-    stroke(0,0,0);
+    sfml.clear();
+    sfml.noFill();
+    sfml.stroke(0,0,0);
 
     //início do laço principal do jogo
-    while (window.isOpen())
-    {
-        Event event;
-        while (window.pollEvent(event))
-        {
-            if (event.type == Event::Closed)
-                window.close();
-        }
+    while (sfml.windowIsOpen()) {
 
-        if (Mouse::isButtonPressed(Mouse::Button::Left)) {
-            ellipse(window, Mouse::getPosition(window).x, Mouse::getPosition(window).y, 100, 100);
-            display(window);
+        if (sfml.mouseLeftButtonIsPressed()) {
+            sfml.ellipse(sfml.mouseX(), sfml.mouseY(), 100, 100);
         }
+        sfml.display();
+
     }
 
     return 0;
