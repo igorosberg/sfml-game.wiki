@@ -60,13 +60,15 @@ int main() {
         sfml.noFill();
         //ativa a borda com cor azul
         sfml.stroke(0, 0, 255);
-        //desenha uma ellipse sem preenchimento com borda azul
+        //desenha uma ellipse sem preenchimento com borda
+        //azul, com centro no ponto (200,100)
         sfml.ellipse(200, 100, 120, 60);
         //desativa a borda
         sfml.noStroke();
         //ativa o preenchimento
         sfml.fill(255, 0, 0);
-        //desenha um retângulo com preenchimento vermelho e sem borda
+        //desenha um retângulo com preenchimento vermelho
+        //e sem borda, com centro no ponto(200,200)
         sfml.rect(200, 200, 80, 80);
         //ativa a borda
         sfml.stroke(60, 150, 60);
