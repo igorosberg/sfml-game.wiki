@@ -561,7 +561,7 @@ int main() {
 
         sfml.clear();
 
-        sfml.image(image,320,240);
+        sfml.image(image,320-125,240-125);
 
         sfml.display();
 
