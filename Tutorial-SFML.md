@@ -21,8 +21,8 @@ int main() {
         //apaga o conteúdo da janela
         sfml.clear();
 
-        //Desenha uma ellipse
-        sfml.ellipse(320, 240, 100, 100);
+        //Desenha uma ellipse no centro da tela
+        sfml.ellipse(320-50, 240-50, 100, 100);
 
         //mostra o conteúdo na janela
         sfml.display();
@@ -33,7 +33,7 @@ int main() {
 }
 ```
 
-No caso do código acima, é desenhado um círculo de tamanho 100x100 e centro da tela (320,240). Para isso, usamos a função ellipse([coordenada_centro x],[coordenada_centro y], [largura], [altura]). O resultado da execução desse código aparece na imagem abaixo.
+No caso do código acima, é desenhado um círculo de tamanho 100x100 no centro da tela (320,240). Para isso, usamos a função ellipse([coordenada_centro x],[coordenada_centro y], [largura], [altura]). O resultado da execução desse código aparece na imagem abaixo.
 
 ![](https://github.com/igorosberg/sfml-game/blob/master/tutorial/imagem03.png) 
 
@@ -62,14 +62,14 @@ int main() {
         sfml.stroke(0, 0, 255);
         //desenha uma ellipse sem preenchimento com borda
         //azul, com centro no ponto (200,100)
-        sfml.ellipse(200, 100, 120, 60);
+        sfml.ellipse(200-60, 100-30, 120, 60);
         //desativa a borda
         sfml.noStroke();
         //ativa o preenchimento
         sfml.fill(255, 0, 0);
         //desenha um retângulo com preenchimento vermelho
         //e sem borda, com centro no ponto(200,200)
-        sfml.rect(200, 200, 80, 80);
+        sfml.rect(200-40, 200-40, 80, 80);
         //ativa a borda
         sfml.stroke(60, 150, 60);
         //define a largura da borda como 3 pixels
@@ -110,11 +110,11 @@ int main() {
     sfml.stroke(0,0,0);
 
     while (sfml.windowIsOpen()) {
-        
+
         //verifica se o usuário está pressionando o botão esquerdo do mouse
         if (sfml.mouseLeftButtonIsPressed()) {
             //desenha uma ellipse na posição do ponteiro do mouse
-            sfml.ellipse(sfml.mouseX(), sfml.mouseY(), 100, 100);
+            sfml.ellipse(sfml.mouseX()-50, sfml.mouseY()-50, 100, 100);
         }
         sfml.display();
 
@@ -122,6 +122,7 @@ int main() {
 
     return 0;
 }
+
 ```
 O teste `if (Mouse::isButtonPressed(Mouse::Button::Left))` verifica se o usuário está pressionando o botão esquerdo do mouse. Caso esteja, é desenhado um círculo sem preenchimento e com borda preta, na posição corrente do mouse. Veja imagem abaixo.
 
@@ -220,7 +221,7 @@ int main() {
         sfml.clear();
 
         //Desenha uma ellipse com coordenada x definida pela variável x
-        sfml.ellipse(x, 240, 100, 100);
+        sfml.ellipse(x, 240-50, 100, 100);
 
         x += 2;
         if(x > 690) {
@@ -457,11 +458,11 @@ int main() {
         int y2 = sfml.mouseY();
 
         sfml.line(x1, y1, x2, y2);
-        sfml.ellipse(x1, y1, 7, 7);
-        sfml.ellipse(x2, y2, 7, 7);
+        sfml.ellipse(x1-4, y1-4, 8, 8);
+        sfml.ellipse(x2-4, y2-4, 8, 8);
 
         //calcula a distância entre os pontos (x1,y1) e (x2,y2)
-        int d = dist(x1, y1, x2, y2);
+        int d = dist(x1+4, y1+4, x2+4, y2+4);
 
         sprintf(frase,"A distância entre os pontos é %d pixels.",d);
 
@@ -505,10 +506,10 @@ int main() {
 
         sfml.clear();
 
-        bool isColliding = (dist(xplayer,yplayer,xenemy,yenemy) < 25+25) ? true : false;
+        bool isColliding = (dist(xplayer+25,yplayer+25,xenemy+25,yenemy+25) < 25+25) ? true : false;
 
         if(!isColliding) {
-            xenemy += 5;
+            xenemy += 1;
         } else {
             sfml.text("Colidiu!",10,10);
         }
@@ -662,3 +663,6 @@ int main() {
 }
 ```
 
+## Adicionando sons
+
+Os recursos de áudio trazem mais emoção aos jogos.
