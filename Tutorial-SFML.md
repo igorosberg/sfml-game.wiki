@@ -314,7 +314,56 @@ int main() {
 
     return 0;
 }
-
 ```
 
+## Variáveis de estado
+
+Introduziremos agora o conceito de variáveis de estado. Utilizar variáveis de estado é muito útil para quando precisamos que algo aconteça no programa somente quando alguma outra ação estiver sendo realizada. Por exemplo, você só poderá fazer provas de C2 enquanto a variável "cursando C2" estiver ativada, uma vez que essa variável seja desligada você não poderá mais fazer provas de C2 a não ser que "cursando C2" seja ligada novamente ('-'). Para criar uma variável de estado utilizamos as variáveis booleanas, pois estas possuem dois estados, true e false, que são usados para representar ligado e desligado.
+
+Vejamos um exemplo prático dessas variáveis de estado.
+
+```cpp
+#include "sfml.h"
+#include "util.h"
+
+using namespace util;
+
+int main() {
+
+    SFML sfml(640,480,"Meu jogo!");
+    sfml.background(0,0,0);
+
+    int yo = random(0,480);
+    int xo = 15;
+    bool podeMudar = true;
+
+    while (sfml.windowIsOpen()) {
+
+        sfml.clear();
+
+        if(!podeMudar){
+            xo += 5;
+        }
+
+        if(xo > 640){
+            podeMudar = true;
+        }
+
+        if(sfml.mouseLeftButtonIsPressed() && podeMudar) {
+            yo = random(0,480);
+            xo = 15;
+            podeMudar = false;
+        }
+
+        sfml.rect(xo,yo,40,40);
+
+        sfml.display();
+    }
+
+    return 0;
+}
+```
+Aqui a variável de estado é podeMudar. O programa funciona da seguinte forma: quando o mouse é clicado, uma posição é definida para o retângulo que logo então começará a andar para a direita. Uma vez em movimento, o clique do mouse não conseguirá mais mudar sua posição até que ele saia da área da tela. Assim, quando o retângulo estiver fora de vista, podeMudar é se torna verdadeira e a posição poderá ser alterada com um clique do mouse. O retângulo então entra mais uma vez em movimento e podeMudar se torna falsa. Com isso o clique do mouse não funcionará até que o retângulo saia de vista novamente.
+
+## Desenhando texto na tela
 
