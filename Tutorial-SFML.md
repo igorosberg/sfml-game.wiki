@@ -233,5 +233,9 @@ int main() {
 
 A execução do código acima faz com que um círculo seja desenhado em diferentes posições, dando a impressão de movimento. No laço principal do jogo, verificamos se a posição x do círculo está dentro da nossa janela. Se sim, a variável x é incrementada fazendo com que o círculo ande pela tela na horizontal. Se o círculo sai da janela, a posição x volta para zero (0) e o ciclo recomeça. A janela está sendo limpada (`sfml.clear()`) dentro do laço principal para evitar que o círculo deixe um rastro na tela; primeiro é pintado um fundo, depois o círculo é pintado em uma posição x, depois o fundo é pintado novamente e só então um novo círculo é pintado, em uma nova posição x. Experimente retirar a linha `sfml.clear()` e veja o que acontece.
 
+![](https://github.com/igorosberg/sfml-game/blob/master/tutorial/imagem06.png)
+
+![](https://github.com/igorosberg/sfml-game/blob/master/tutorial/imagem07.png)
+
 
 
