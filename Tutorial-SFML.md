@@ -199,4 +199,10 @@ int main() {
 }
 ```
 
+## Movendo formas de maneira autônoma
+
+Podemos usar variáveis para desenhar formas geométricas em posições diferentes. Basta usar variáveis para controlar as posições desses figuras. Veja o código abaixo.
+
+
+
 
