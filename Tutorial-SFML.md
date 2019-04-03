@@ -222,7 +222,7 @@ int main() {
         //Desenha uma ellipse com coordenada x definida pela variável x
         sfml.ellipse(x, 240, 100, 100);
 
-        x += 0.1;
+        x += 2;
         if(x > 690) {
             x = -50;
         }
