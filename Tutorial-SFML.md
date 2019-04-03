@@ -199,7 +199,7 @@ int main() {
 }
 ```
 
-## Movendo formas de maneira autônoma
+## Movendo formas geométricas de maneira autônoma
 
 Podemos usar variáveis para desenhar formas geométricas em posições diferentes. Basta usar variáveis para controlar as posições desses figuras. Veja o código abaixo.
 
@@ -236,6 +236,11 @@ A execução do código acima faz com que um círculo seja desenhado em diferent
 ![](https://github.com/igorosberg/sfml-game/blob/master/tutorial/imagem06.png)
 
 ![](https://github.com/igorosberg/sfml-game/blob/master/tutorial/imagem07.png)
+
+## Usando o teclado para mover formas geométricas
+
+No código abaixo utilizamos entradas do teclado para alterar os valores das variáveis criadas. Isso é feito através da função keyIsDown(), que retorna true sempre que uma tecla com o mesmo código que foi passado como parâmetro na função estiver sendo pressionada, e false caso contrário. Você poderá usar o número que representa a tecla ou o próprio nome reservado para ela como: BACKSPACE, DELETE, ENTER, RETURN, TAB, ESCAPE, SHIFT, CONTROL, OPTION, ALT, UP_ARROW, DOWN_ARROW, LEFT_ARROW, RIGHT_ARROW. Para saber o número que representa qualquer tecla, veja:
+
 
 
 
