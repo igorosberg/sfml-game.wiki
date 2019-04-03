@@ -1,6 +1,6 @@
 ## Desenhando formas geométricas
 
-O projeto codeblocks possui o arquivo sfml.cpp que implementa várias funções para desenho de formas, tais como ellipse(), rect(), line(), point(), quad(), triangle(). Essas funções são implementadas usando os recursos da biblioteca [SFML](https://www.sfml-dev.org/) e visam facilitar a implementação do jogo. Esse tutorial é baseado no [tutorial sobre desenvolvimento de jogos com p5.js](https://github.com/orivaldosantana/ECT2203LoP/tree/master/tutorial), feito pelo Professor Orivaldo Santana.
+O projeto codeblocks possui o arquivo sfml.cpp que implementa várias funções para desenho de formas, tais como ellipse(), rect(), line(), point(), quad(), triangle(). Essas funções são implementadas usando os recursos da biblioteca [SFML](https://www.sfml-dev.org/) e visam facilitar a implementação do jogo. Esse tutorial é baseado no [tutorial sobre desenvolvimento de jogos com p5.js](https://github.com/orivaldosantana/ECT2203LoP/tree/master/tutorial), feito pelo Professor [Orivaldo Santana](https://sigaa.ufrn.br/sigaa/public/docente/portal.jsf?siape=1943220).
 
 Para começar, digite o código abaixo no seu arquivo main.cpp do projeto que você baixou [aqui](https://github.com/igorosberg/sfml-game/archive/master.zip). (Se ainda não havia baixado o projeto nem configurado o codeblocks, siga o [tutorial de configuração](https://github.com/igorosberg/sfml-game/wiki/Tutorial-configura%C3%A7%C3%A3o-codeblocks) e após terminar retorne).
 
