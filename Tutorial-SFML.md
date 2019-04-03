@@ -501,11 +501,12 @@ int main() {
 
         sfml.clear();
 
-        //testa se há colisão entre o círculo e o retângulo
-        bool isColliding = (dist(xplayer,yplayer,xenemy+25,yenemy+25) < 25+25) ? true : false;
+        bool isColliding = (dist(xplayer,yplayer,xenemy,yenemy) < 25+25) ? true : false;
 
         if(!isColliding) {
             xenemy += 5;
+        } else {
+            sfml.text("Colidiu!",10,10);
         }
 
         if(xenemy > 640) {
