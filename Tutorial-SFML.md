@@ -239,7 +239,44 @@ A execução do código acima faz com que um círculo seja desenhado em diferent
 
 ## Usando o teclado para mover formas geométricas
 
-No código abaixo utilizamos entradas do teclado para alterar os valores das variáveis criadas. Isso é feito através da função keyIsDown(), que retorna true sempre que uma tecla com o mesmo código que foi passado como parâmetro na função estiver sendo pressionada, e false caso contrário. Você poderá usar o número que representa a tecla ou o próprio nome reservado para ela como: BACKSPACE, DELETE, ENTER, RETURN, TAB, ESCAPE, SHIFT, CONTROL, OPTION, ALT, UP_ARROW, DOWN_ARROW, LEFT_ARROW, RIGHT_ARROW. Para saber o número que representa qualquer tecla, veja:
+No código abaixo utilizamos entradas do teclado para alterar os valores das variáveis criadas. Isso é feito através da função keyIsDown(), que retorna true sempre que uma tecla com o mesmo código que foi passado como parâmetro na função estiver sendo pressionada, e false caso contrário. Exemplos de possíveis valores são: Backspace, Delete, Enter, Tab, Escape, LShift, LControl, Up, Down, Left, Right. Para conhecer mais valores de teclas, consulte o arquivo [https://github.com/igorosberg/sfml-game/blob/master/codeblocks-project/smfl-game/sfml.h](sfml.h).
+
+```cpp
+#include "sfml.h"
+
+int main() {
+
+    SFML sfml(640,480,"Meu jogo!");
+    sfml.background(0,0,0);
+
+    float x = 100;
+    float y = 100;
+
+    float speed = 5;
+
+    while (sfml.windowIsOpen()) {
+
+        sfml.clear();
+
+        if (sfml.keyIsDown(SFML::Key::Left)) {
+            x-=speed;
+        } else if (sfml.keyIsDown(SFML::Key::Right)) {
+            x+=speed;
+        } else if (sfml.keyIsDown(SFML::Key::Up)) {
+            y-=speed;
+        } else if (sfml.keyIsDown(SFML::Key::Down)) {
+            y+=speed;
+        }
+
+        sfml.ellipse(x, y, 50, 50);
+
+        sfml.display();
+
+    }
+
+    return 0;
+}
+```
 
 
 
