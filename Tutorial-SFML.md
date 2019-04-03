@@ -9,7 +9,7 @@ Digite o código abaixo no seu arquivo main.cpp
 
 int main() {
 
-    //cria a janela
+    //cria a janela com tamanho 640x480 pixels
     SFML sfml(640,480,"Meu jogo!");
 
     //define a cor de fundo como preto
@@ -18,11 +18,13 @@ int main() {
     //início do laço principal do jogo
     while (sfml.windowIsOpen()) {
 
+        //apaga o conteúdo da janela
         sfml.clear();
 
         //Desenha uma ellipse
         sfml.ellipse(320, 240, 100, 100);
 
+        //mostra o conteúdo na janela
         sfml.display();
 
     }
@@ -42,7 +44,7 @@ Podemos também brincar com a aparência dessas formas. No seu main.cpp, digite 
 
 int main() {
 
-    //cria a janela
+    //cria a janela com tamanho 640x480 pixels
     SFML sfml(640,480,"Meu jogo!");
 
     //define a cor de fundo como preto
@@ -51,18 +53,29 @@ int main() {
     //início do laço principal do jogo
     while (sfml.windowIsOpen()) {
 
+        //apaga o conteúdo da janela
         sfml.clear();
 
+        //desativa o preenchimento
         sfml.noFill();
+        //ativa a borda com cor azul
         sfml.stroke(0, 0, 255);
+        //desenha uma ellipse sem preenchimento com borda azul
         sfml.ellipse(200, 100, 120, 60);
+        //desativa a borda
         sfml.noStroke();
+        //ativa o preenchimento
         sfml.fill(255, 0, 0);
+        //desenha um retângulo com preenchimento vermelho e sem borda
         sfml.rect(200, 200, 80, 80);
+        //ativa a borda
         sfml.stroke(60, 150, 60);
+        //define a largura da borda como 3 pixels
         sfml.strokeWeight(3);
+        //desenha uma linha com largura de 3 pixels
         sfml.line(100, 300, 400, 400);
 
+        //mostra o conteúdo na janela
         sfml.display();
 
     }
@@ -88,20 +101,17 @@ O laço `while(window.isOpen()){}` ficará se repetindo no decorrer da execuçã
 
 int main() {
 
-    //cria a janela
     SFML sfml(640,480,"Meu jogo!");
-
-    //define a cor de fundo como branco
     sfml.background(255,255,255);
-
     sfml.clear();
     sfml.noFill();
     sfml.stroke(0,0,0);
 
-    //início do laço principal do jogo
     while (sfml.windowIsOpen()) {
-
+        
+        //verifica se o usuário está pressionando o botão esquerdo do mouse
         if (sfml.mouseLeftButtonIsPressed()) {
+            //desenha uma ellipse na posição do ponteiro do mouse
             sfml.ellipse(sfml.mouseX(), sfml.mouseY(), 100, 100);
         }
         sfml.display();
@@ -127,20 +137,15 @@ using namespace util;
 
 int main() {
 
-    //cria a janela
     SFML sfml(640,480,"Meu jogo!");
-
-    //define a cor de fundo
     sfml.background(255,255,255);
-
     sfml.stroke(0,0,0);
-
     sfml.clear();
 
-    //início do laço principal do jogo
     while (sfml.windowIsOpen()) {
-
+        //verifica se o usuário está pressionando o botão esquerdo do mouse
         if(sfml.mouseLeftButtonIsPressed()) {
+            //desenha uma linha com posição duas extremidades em posições aleatórias da tela
             sfml.line(random(0,640),random(0,480),random(0,640),random(0,480));
         }
 
@@ -167,25 +172,20 @@ using namespace util;
 
 int main() {
 
-    //cria a janela
     SFML sfml(640,480,"Meu jogo!");
-
-    //define a cor de fundo como branco
     sfml.background(255,255,255);
-
-    //ativa a borda com cor preta;
     sfml.stroke(0,0,0);
-
     sfml.clear();
 
     bool drawline = true;
 
-    //início do laço principal do jogo
     while (sfml.windowIsOpen()) {
 
         if(sfml.mouseLeftButtonIsPressed()) {
             if(drawline) {
                 sfml.line(random(0,640),random(0,480),random(0,640),random(0,480));
+                //faz com que a linha seja desenhada novamente somente quando o usuário
+                //deixar de pressionar o botão esquerdo do mouse e pressionar novamente
                 drawline = false;
             }
         } else {
