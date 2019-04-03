@@ -573,7 +573,7 @@ int main() {
 
 Nesse código, a linha `Image image("zelda.png")` carrega uma imagem que está no mesmo diretório o projeto. No laço principal do jogo, desenhamos a imagem no centro da tela.
 
-![](https://github.com/igorosberg/sfml-game/blob/master/tutorial/imagem11.png)
+![](https://github.com/igorosberg/sfml-game/blob/master/tutorial/imagem12.png)
 
 ## Criando animações com imagens
 
