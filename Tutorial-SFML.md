@@ -573,6 +573,8 @@ int main() {
 
 Nesse código, a linha `Image image("zelda.png")` carrega uma imagem que está no mesmo diretório o projeto. No laço principal do jogo, desenhamos a imagem no centro da tela.
 
+![](https://github.com/igorosberg/sfml-game/blob/master/tutorial/imagem11.png)
+
 ## Criando animações com imagens
 
 Além de imagens estáticas como a do exemplo anterior, é comum em jogos o uso de animações. Uma animação consiste no desenho de várias imagens em sequência, dando a impressão de ação/movimento. Também podemos implementar animação imprimindo partes de uma imagem maior. O código abaixo usa essa técnica. Veja.
