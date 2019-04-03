@@ -471,3 +471,61 @@ Saída:
 ## Detectando colisão entre figuras desenhadas
 
 A detecção de colisão está presente em boa parte dos jogos. Através dela objetos ou personagens podem interagir. Podemos usar a função dist(x1,y1,x2,y2) para detectar colisão entre objetos. Veja o exemplo abaixo.
+
+```cpp
+#include "sfml.h"
+#include "util.h"
+
+using namespace util;
+
+int main() {
+
+    SFML sfml(640,480,"Meu jogo!");
+    sfml.background(0,0,0);
+
+    float xplayer = 100;
+    float yplayer = 100;
+
+    int xenemy = -random(0,640);
+    int yenemy = random(0,480);
+
+    float speed = 5;
+
+    while (sfml.windowIsOpen()) {
+
+        sfml.clear();
+
+        //testa se há colisão entre o círculo e o retângulo
+        bool isColliding = (dist(xplayer,yplayer,xenemy+25,yenemy+25) < 25+25) ? true : false;
+
+        if(!isColliding) {
+            xenemy += 5;
+        }
+
+        if(xenemy > 640) {
+            xenemy = -random(0,640);
+            yenemy = random(0,480);
+        }
+
+        if (sfml.keyIsDown(SFML::Key::Left)) {
+            xplayer-=speed;
+        } else if (sfml.keyIsDown(SFML::Key::Right)) {
+            xplayer+=speed;
+        } else if (sfml.keyIsDown(SFML::Key::Up)) {
+            yplayer-=speed;
+        } else if (sfml.keyIsDown(SFML::Key::Down)) {
+            yplayer+=speed;
+        }
+
+        sfml.ellipse(xplayer, yplayer, 50, 50);
+        sfml.rect(xenemy, yenemy, 50, 50);
+
+        sfml.display();
+
+    }
+
+    return 0;
+}
+```
+
+No código acima, o jogador movimenta o círculo usando as setas direcionais do teclado. Caso o círculo se aproxime do retângulo, de modo que a distância seja menor do que a soma do raio do círculo mais metade da largura do retângulo, o retângulo para de se mover e é mostrada a mensagem "Colidiu!", conforme mostra imagem abaixo.
