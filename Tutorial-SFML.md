@@ -344,7 +344,7 @@ int main() {
     sfml.background(0,0,0);
 
     int yo = random(0,480);
-    int xo = 15;
+    int xo = 70;
     bool podeMudar = true;
 
     while (sfml.windowIsOpen()) {
@@ -355,7 +355,7 @@ int main() {
             xo += 5;
         }
 
-        if(xo > 640){
+        if(xo > 660){
             podeMudar = true;
         }
 
