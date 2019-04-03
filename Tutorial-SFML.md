@@ -159,43 +159,31 @@ O teste `if (Mouse::isButtonPressed(Mouse::Button::Left))` verifica se o usuári
 A função random(min, max) também pode ser muito útil para diversas aplicações. O código abaixo desenha linhas com posições de início e fim aleatórias, enquanto o jogador mantém o botão esquerdo do mouse pressionado.
 
 ```cpp
-#include <SFML/Graphics.hpp>
-#include <SFML/Audio.hpp>
-#include "draw.h"
+#include "sfml.h"
 #include "util.h"
 
-using namespace draw;
-using namespace sf;
 using namespace util;
 
 int main() {
 
     //cria a janela
-    ContextSettings settings;
-    settings.antialiasingLevel = 8;
-    RenderWindow window(VideoMode(640, 480), "Meu jogo!", Style::Default, settings);
+    SFML sfml(640,480,"Meu jogo!");
 
     //define a cor de fundo
-    background(255,255,255);
+    sfml.background(255,255,255);
 
-    clear(window);
-    noFill();
-    stroke(0,0,0);
+    sfml.stroke(0,0,0);
+
+    sfml.clear();
 
     //início do laço principal do jogo
-    while (window.isOpen())
-    {
-        Event event;
-        while (window.pollEvent(event))
-        {
-            if (event.type == Event::Closed)
-                window.close();
+    while (sfml.windowIsOpen()) {
+
+        if(sfml.mouseLeftButtonIsPressed()) {
+            sfml.line(random(0,640),random(0,480),random(0,640),random(0,480));
+            sfml.display();
         }
 
-        if (Mouse::isButtonPressed(Mouse::Button::Left)) {
-            line(window,random(0,640),random(0,480),random(0,640),random(0,480));
-            display(window);
-        }
     }
 
     return 0;
