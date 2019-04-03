@@ -31,5 +31,5 @@ Faça o [download](https://github.com/igorosberg/sfml-game/archive/master.zip) d
 
 Clique no menu Run >> Build and Run. Ou você pode pressionar f9 como atalho. Se você seguiu todos os passos anteriores  corretamente, você deverá ver a imagem abaixo.
 
-![Janela resultante da compilação e execução](https://github.com/igorosberg/sfml-game/blob/master/tutorial/imagem01.png)
+![](https://raw.githubusercontent.com/igorosberg/sfml-game/master/tutorial/imagem03.png)
 
