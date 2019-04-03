@@ -278,6 +278,43 @@ int main() {
 }
 ```
 
+## Desenhando formas geométricas em posições aleatórias
 
+A aleatoriedade é muito útil no desenvolvimento de jogos. Por exemplo, um inimigo pode aparecer em uma posição aleatória do mapa cada vez que você começa o jogo. Na nossa biblioteca, podemos sortear números aleatórios através da função util::random, da biblioteca util.h. No código abaixo, a função random foi utilizada para definir uma posição aleatória para um retângulo, dentro da nossa tela. Observe que passamos dois valores como parâmetro para random. Tais valores são interpretados como o valor mínimo e máximo e o número escolhido estará na faixa [mínimo, máximo]. Note que após o retângulo sair da área da nossa tela, devemos definir as posições novamente, para que ele volte a aparecer no começo da tela.
+
+```cpp
+#include "sfml.h"
+#include "util.h"
+
+using namespace util;
+
+int main() {
+
+    SFML sfml(640,480,"Meu jogo!");
+    sfml.background(0,0,0);
+
+    int xo = -random(0,640);
+    int yo = random(0,480);
+
+    while (sfml.windowIsOpen()) {
+
+        sfml.clear();
+
+        xo += 5;
+
+        if(xo > 640) {
+            xo = -random(0,640);
+            yo = random(0,480);
+        }
+
+        sfml.rect(xo,yo,40,40);
+
+        sfml.display();
+    }
+
+    return 0;
+}
+
+```
 
 
