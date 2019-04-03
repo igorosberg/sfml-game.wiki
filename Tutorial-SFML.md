@@ -612,5 +612,53 @@ O programa acima carrega a imagem "background.png", cujas dimensões são 1920x4
 
 ## Animações com sprites
 
-Outra técnica de animação utiliza sprites: uma imagem divida em partes iguais, onde cada parte é uma fotografia diferente do mesmo objeto.
+Outra técnica de animação utiliza sprites: uma imagem divida em partes iguais, onde cada parte é uma fotografia diferente do mesmo objeto. Abaixo temos um exemplo de sprite que representa uma animação de uma explosão.
+
+![](https://github.com/igorosberg/sfml-game/blob/master/tutorial/imagem14.png)
+
+Essa imagem tem tamanho 900x900. Cada subimagem tem tamanho 100x100. Quando o usuário clica em alguma posição da tela, o código abaixo faz recortes dos sprites, da esquerda para a direta, de cima para baixo e os desenha na tela.
+
+```cpp
+#include "sfml.h"
+
+int main() {
+
+    SFML sfml(640,480,"Meu jogo!");
+    sfml.background(0,0,0);
+
+    Image image("explosion-sprite.png");
+
+    bool animating = false;
+    int i = 0;
+    int x, y;
+    int w = 100; //largura do objeto no sprite
+    int h = 100; //altura do objeto no sprite
+
+
+    while (sfml.windowIsOpen()) {
+
+        sfml.clear();
+
+        if(sfml.mouseLeftButtonIsPressed() && !animating) {
+            animating = true;
+            x = sfml.mouseX();
+            y = sfml.mouseY();
+        }
+
+        if(animating) {
+            sfml.image(image,x-w/2,y-h/2,(i%9)*w,(i/9)*h,w,h);
+            i++;
+            if(i == 81) {
+                animating = false;
+                i = 0;
+            }
+        }
+
+        sfml.display();
+
+    }
+
+    return 0;
+}
+```
 
