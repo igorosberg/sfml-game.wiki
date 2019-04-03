@@ -415,3 +415,9 @@ int main() {
 O resultado do código acima é mostrado na figura abaixo.
 
 ![](https://github.com/igorosberg/sfml-game/blob/master/tutorial/imagem08.png)
+
+## Calculando a distância entre dois pontos.
+
+Outra função bastante utilizada é a dist(x1, y1, x2, y2) da biblioteca util.h, que retorna a distância entre duas posições informadas. Podemos utilizá-la de diversas formas, veremos um exemplo aqui.
+
+![](https://github.com/igorosberg/sfml-game/blob/master/tutorial/imagem09.png)
