@@ -367,3 +367,51 @@ Aqui a variável de estado é podeMudar. O programa funciona da seguinte forma: 
 
 ## Desenhando texto na tela
 
+Em alguns casos, precisaremos escrever algo na nossa tela. Podemos fazer isso usando a função text(), desse modo:
+
+```cpp
+#include "sfml.h"
+#include <cstring>
+
+int main() {
+
+    SFML sfml(640,480,"Meu jogo!");
+    sfml.background(0,0,0);
+
+    //Define o tamanho da fonte
+    sfml.textSize(16);
+
+    char frase[200];
+    int contagem = 0;
+    int posX = 0;
+    int posY = 200;
+
+    while (sfml.windowIsOpen()) {
+
+        sfml.clear();
+
+        //cria a frase que será desenhada no vetor de caracteres frase.
+        sprintf(frase,"Já passaram %d bolas",contagem);
+
+        //escreve a frase na tela
+        sfml.text(frase, 250, 15);
+
+        if (posX < 640){
+            posX = posX + 5;
+        }else{
+            contagem++;
+            posX = 0;
+        }
+
+        sfml.ellipse(posX, posY, 50, 50);
+
+        sfml.display();
+    }
+
+    return 0;
+}
+
+O resultado do código acima é mostrado na figura abaixo.
+
+
+```
