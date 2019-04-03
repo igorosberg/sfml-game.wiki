@@ -38,46 +38,33 @@ No caso do código acima, é desenhado um círculo de tamanho 100x100 e centro d
 Podemos também brincar com a aparência dessas formas. No seu main.cpp, digite o código seguinte:
 
 ```cpp
-#include <SFML/Graphics.hpp>
-#include <SFML/Audio.hpp>
-#include "draw.h"
-
-using namespace draw;
-using namespace sf;
+#include "sfml.h"
 
 int main() {
 
     //cria a janela
-    ContextSettings settings;
-    settings.antialiasingLevel = 8;
-    RenderWindow window(VideoMode(640, 480), "Meu jogo!", Style::Default, settings);
+    SFML sfml(640,480,"Meu jogo!");
 
-    //define a cor de fundo
-    background(0,0,0);
+    //define a cor de fundo como preto
+    sfml.background(0,0,0);
 
     //início do laço principal do jogo
-    while (window.isOpen())
-    {
-        Event event;
-        while (window.pollEvent(event))
-        {
-            if (event.type == Event::Closed)
-                window.close();
-        }
+    while (sfml.windowIsOpen()) {
 
-        clear(window);
+        sfml.clear();
 
-        noFill();
-        stroke(0, 0, 255);
-        ellipse(window, 200, 100, 120, 60);
-        noStroke();
-        fill(255, 0, 0);
-        rect(window, 200, 200, 80, 80);
-        stroke(60, 150, 60);
-        strokeWeight(3);
-        line(window, 100, 300, 400, 400);
+        sfml.noFill();
+        sfml.stroke(0, 0, 255);
+        sfml.ellipse(200, 100, 120, 60);
+        sfml.noStroke();
+        sfml.fill(255, 0, 0);
+        sfml.rect(200, 200, 80, 80);
+        sfml.stroke(60, 150, 60);
+        sfml.strokeWeight(3);
+        sfml.line(100, 300, 400, 400);
 
-        display(window);
+        sfml.display();
+
     }
 
     return 0;
