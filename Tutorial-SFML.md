@@ -239,7 +239,7 @@ A execução do código acima faz com que um círculo seja desenhado em diferent
 
 ## Usando o teclado para mover formas geométricas
 
-No código abaixo utilizamos entradas do teclado para alterar os valores das variáveis criadas. Isso é feito através da função keyIsDown(), que retorna true sempre que uma tecla com o mesmo código que foi passado como parâmetro na função estiver sendo pressionada, e false caso contrário. Exemplos de possíveis valores são: Backspace, Delete, Enter, Tab, Escape, LShift, LControl, Up, Down, Left, Right. Para conhecer mais valores de teclas, consulte o arquivo [https://github.com/igorosberg/sfml-game/blob/master/codeblocks-project/smfl-game/sfml.h](sfml.h).
+No código abaixo utilizamos entradas do teclado para alterar os valores das variáveis criadas. Isso é feito através da função keyIsDown(), que retorna true sempre que uma tecla com o mesmo código que foi passado como parâmetro na função estiver sendo pressionada, e false caso contrário. Exemplos de possíveis valores são: Backspace, Delete, Enter, Tab, Escape, LShift, LControl, Up, Down, Left, Right. Para conhecer mais valores de teclas, consulte o arquivo [sfml.h](https://github.com/igorosberg/sfml-game/blob/master/codeblocks-project/smfl-game/sfml.h).
 
 ```cpp
 #include "sfml.h"
