@@ -713,6 +713,73 @@ int main() {
     return 0;
 }
 ```
+## Efeito de salto
+
+Em jogos de plataforma é comum que o personagem salte. O código abaixo simula um salto quando o usuário aperta a seta para cima do teclado. Para tal usa-se a equação do espaço do [lançamento vertical](https://brasilescola.uol.com.br/fisica/lancamento-vertical.htm).
+
+```cpp
+#include "sfml.h"
+
+int main() {
+
+    SFML sfml(640,480,"Meu jogo!");
+    sfml.background(0,0,0);
+
+    float x = 100;
+    float y = 400;
+
+    bool saltando = false;
+
+    float speed = 5;
+
+    float t = 0;  //tempo de duração do lançamento
+    int vy0 = 55; //velocidade inicial no lançamento vertical
+    int y0 = 400; //posição inicial no lançamento vertical. corresponde ao chão
+    int g = 9.8;  //força da gravidade no lançamento vertical
+
+    int ymax = y0-(vy0*vy0)/(2*g); //altura máxima atingida pelo círculo no lançamento vertical.
+                                   //usado somente no efeito de stretch
+
+    float stretch = 0; //sem stretch
+
+    while (sfml.windowIsOpen()) {
+
+        sfml.clear();
+
+        if (sfml.keyIsDown(SFML::Key::Left)) {
+            x-=speed;
+        } else if (sfml.keyIsDown(SFML::Key::Right)) {
+            x+=speed;
+        } else if (sfml.keyIsDown(SFML::Key::Up) && !saltando) {
+            saltando = true;
+            t = 0;
+        }
+
+        if(saltando) {
+            y = y0 - vy0*t + (g*t*t)/2.0; //atualiza y segundo a equação do lançamento vertical
+            if(y > y0) { // verifica se y já atingiu o chão. se atingiu o chão, o salto acabou
+                y = y0;
+                saltando = false;
+            }
+            t += 0.1;
+        }
+
+        sfml.line(0,450,640,450);
+
+        //descomente as linhas abaixo para adicionar efeito de stretch no círculo
+        //float ynormalized = 2*((y-y0)/(ymax-y0))-1;
+        //stretch = (1-abs(ynormalized))*70;
+
+        sfml.ellipse(x, y, 50, 50+stretch);
+
+
+        sfml.display();
+
+    }
+
+    return 0;
+}
+```
 
 ## Conclusão
 
