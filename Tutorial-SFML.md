@@ -780,7 +780,7 @@ int main() {
     return 0;
 }
 ```
-##Efeito de tiro
+## Efeito de tiro
 
 O lançamento de objetos ou projéteis é importante na maioria dos jogos. O código abaixo apresenta uma das formas de implementar o efeito de tiro ao apertar a tecla barra de espaço. 
 
