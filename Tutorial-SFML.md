@@ -780,6 +780,90 @@ int main() {
     return 0;
 }
 ```
+##Efeito de tiro
+
+O lançamento de objetos ou projéteis é importante na maioria dos jogos. O código abaixo apresenta uma das formas de implementar o efeito de tiro ao apertar a tecla barra de espaço. 
+
+```cpp
+#include "sfml.h"
+#include<cmath>
+
+struct Coordenada {
+    int x, y;
+};
+
+struct Nave {
+    Coordenada c;
+    Image* image;
+    bool atirando;
+};
+
+struct Tiro {
+    Coordenada c;
+};
+
+void desenhaNave(SFML& sfml, Nave nave) {
+    int points[][2] = {
+        {20,40},{0,-20},{-20,40},{0,20}
+    };
+    sfml.convexPolygon(nave.c.x,nave.c.y,points,4);
+}
+
+int main() {
+
+    //cria a janela com tamanho 640x480 pixels
+    SFML sfml(640,480,"Meu jogo!");
+
+    //define a cor de fundo como preto
+    sfml.background(0,0,0);
+
+    Nave nave;
+    nave.c.x = 320;
+    nave.c.y = 430;
+    nave.atirando = false;
+
+    Tiro tiro;
+
+    //início do laço principal do jogo
+    while (sfml.windowIsOpen()) {
+
+        //apaga o conteúdo da janela
+        sfml.clear();
+
+        //Desenha uma ellipse no centro da tela
+
+        if(sfml.keyIsDown(SFML::Key::Left)) {
+            nave.c.x -= 2;
+        }
+        else if(sfml.keyIsDown(SFML::Key::Right)) {
+            nave.c.x += 2;
+        }
+        else if(sfml.keyIsDown(SFML::Key::Space)) {
+            if(!nave.atirando) {
+                nave.atirando = true;
+                tiro.c.x = nave.c.x-2;
+                tiro.c.y = nave.c.y-2;
+            }
+        }
+
+        desenhaNave(sfml,nave);
+
+        if(nave.atirando) {
+            sfml.ellipse(tiro.c.x, tiro.c.y,4,4);
+            tiro.c.y -= 2;
+            if(tiro.c.y < 0-10) {
+                nave.atirando = false;
+            }
+        }
+
+        sfml.display();
+
+    }
+
+    return 0;
+}
+```
+
 
 ## Conclusão
 
