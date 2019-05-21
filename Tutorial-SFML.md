@@ -782,7 +782,7 @@ int main() {
 ```
 ## Efeito de tiro
 
-O lançamento de objetos ou projéteis é importante na maioria dos jogos. O código abaixo apresenta uma das formas de implementar o efeito de tiro ao apertar a tecla barra de espaço. 
+O lançamento de objetos ou projéteis é importante na maioria dos jogos. O código abaixo apresenta uma das formas de implementar o efeito de tiro ao apertar a tecla barra de espaço. A função `sfml.convexPolygon(x,y,pontos,qtdPontos)` desenha um polígolo convexo definidos pelo vetor `pontos`, centrado em (x,y).
 
 ```cpp
 #include "sfml.h"
