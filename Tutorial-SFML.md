@@ -762,7 +762,6 @@ int main() {
 
         sfml.ellipse(x, y, 50, 50);
 
-
         sfml.display();
 
     }
