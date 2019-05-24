@@ -852,6 +852,95 @@ int main() {
 }
 ```
 
+## Persistindo dados em arquivos
+
+A maioria dos jogos usa algum tipo de persistência de dados para salvar o progresso ou pontuação de um jogo. Por exemplo. O exemplo abaixo usa o biblioteca fstream da linguagem c++ para salvar o número de defesas feitas ao decorrer do jogo. Ao fechar e reabrir o jogo, a quantidade de defesas é recuperada do arquivo e mostrada no topo da tela.
+
+```cpp
+#include "sfml.h"
+#include "util.h"
+
+#include <fstream>
+
+using namespace util;
+using namespace std;
+
+struct coord {
+    int x, y;
+};
+
+int main() {
+
+    SFML sfml(640,480,"Meu jogo!");
+    sfml.background(0,0,0);
+
+    coord goleiro = {40,480/2};
+    coord bola = {800,480/2};
+
+    int velocidadeGoleiro = 5;
+    int velocidadeBola = 3;
+
+    int score;
+    char str[200];
+
+    ifstream in("defesas.txt",std::ifstream::in);
+    if(in.is_open()) {
+        in >> score;
+    } else {
+        score = 0;
+    }
+
+    while (sfml.windowIsOpen()) {
+
+        sfml.clear();
+
+        if (sfml.keyIsDown(SFML::Key::Up)) {
+            goleiro.y-=velocidadeGoleiro;
+            if(goleiro.y < 60) {
+                goleiro.y = 60;
+            }
+        } else if (sfml.keyIsDown(SFML::Key::Down)) {
+            goleiro.y+=velocidadeGoleiro;
+            if(goleiro.y > 410) {
+                goleiro.y = 410;
+            }
+        }
+
+        bola.x -= velocidadeBola;
+
+        bool isColliding = (dist(goleiro.x+25,goleiro.y+25,bola.x+10,bola.y+10) < 25+10) ? true : false;
+        if(isColliding) {
+            score++;
+            bola.x = random(640,1.5*640);
+            bola.y = random(60,380);
+        } else if(bola.x < 0) {
+            bola.x = random(640,1.5*640);
+            bola.y = random(60,380);
+        }
+
+        sprintf(str,"Defesas: %d",score);
+
+        sfml.line(0,40,640,40);
+
+        sfml.ellipse(goleiro.x, goleiro.y, 50, 50);
+
+        sfml.ellipse(bola.x, bola.y, 20, 20);
+
+        sfml.rect(20,60,10,400);
+
+        sfml.text(str,10,10);
+
+        sfml.display();
+
+    }
+
+    ofstream out("defesas.txt",std::ofstream::out);
+    out << score;
+    out.close();
+
+    return 0;
+}
+```
 
 ## Conclusão
 
