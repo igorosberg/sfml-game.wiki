@@ -685,7 +685,6 @@ int main() {
     int w = 100; //largura do objeto no sprite
     int h = 100; //altura do objeto no sprite
 
-
     while (sfml.windowIsOpen()) {
 
         sfml.clear();
