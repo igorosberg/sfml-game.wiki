@@ -794,7 +794,6 @@ struct Coordenada {
 
 struct Nave {
     Coordenada c;
-    Image* image;
     bool atirando;
 };
 
