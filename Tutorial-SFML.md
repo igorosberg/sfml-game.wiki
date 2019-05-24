@@ -854,7 +854,7 @@ int main() {
 
 ## Persistindo dados em arquivos
 
-A maioria dos jogos usa algum tipo de persistência de dados para salvar o progresso ou pontuação de um jogo. Por exemplo. O exemplo abaixo usa o biblioteca fstream da linguagem c++ para salvar o número de defesas feitas ao decorrer do jogo. Ao fechar e reabrir o jogo, a quantidade de defesas é recuperada do arquivo e mostrada no topo da tela.
+A maioria dos jogos usa algum tipo de persistência de dados para salvar o progresso ou pontuação de um jogo. O exemplo abaixo usa o biblioteca fstream da linguagem c++ para salvar o número de defesas feitas ao decorrer do jogo. Ao fechar e reabrir o jogo, a quantidade de defesas é recuperada do arquivo e mostrada no topo da tela.
 
 ```cpp
 #include "sfml.h"
